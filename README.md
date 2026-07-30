@@ -1,6 +1,6 @@
-# Beyond the Prompt
+# Responsible AI Use in OER/ZTC
 
-Beyond the Prompt is a static, accessible learning resource for making responsible decisions about AI use in teaching, learning, course design, and OER/ZTC course-material development.
+Responsible AI Use in OER/ZTC is a static, accessible learning resource for making responsible decisions about AI use in teaching, learning, course design, and OER/ZTC course-material development.
 
 ## Site map
 

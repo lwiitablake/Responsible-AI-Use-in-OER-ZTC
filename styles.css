@@ -1250,6 +1250,7 @@ nav a[aria-current="page"] {
 
 .decision-side-branch {
   padding-right: 1.5rem;
+  padding-bottom: 2.75rem;
 }
 
 .decision-choice-continue {
@@ -1266,6 +1267,7 @@ nav a[aria-current="page"] {
   width: min(100%, 860px);
   gap: 2rem;
   padding-top: 1.75rem;
+  margin-bottom: 1rem;
 }
 
 .decision-choice-row.final-path::before {
