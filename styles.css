@@ -1098,4 +1098,300 @@ nav a[aria-current="page"] {
 
 }
 
+/* ==========================================================
+   Decision Tree Visual Refresh
+   A clear main spine, roomy branch outcomes, and a compact
+   single-column presentation for smaller screens.
+   ========================================================== */
+
+.step-content {
+  min-width: 0;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+}
+
+.decision-flow {
+  max-width: 980px;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    linear-gradient(180deg, rgba(29, 78, 137, .045), transparent 11rem),
+    var(--background);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--primary);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(31, 41, 51, .08);
+  overflow-wrap: anywhere;
+}
+
+.workflow-step.support .decision-flow {
+  border-top-color: var(--support);
+}
+
+.workflow-step.warning .decision-flow {
+  border-top-color: var(--warning-dark);
+}
+
+.workflow-step.secondary .decision-flow {
+  border-top-color: var(--secondary);
+}
+
+.decision-node {
+  border-width: 2px;
+  border-radius: 14px;
+  box-shadow: 0 5px 14px rgba(31, 41, 51, .07);
+}
+
+.decision-start {
+  width: min(100%, 430px);
+  padding: .8rem 1.25rem;
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+  border-radius: 999px;
+}
+
+.decision-question {
+  width: min(100%, 600px);
+  padding: 1.15rem 1.5rem;
+  background: #f8fbff;
+  border-color: var(--technical-dark);
+  border-radius: 18px;
+  box-shadow: 0 7px 18px rgba(75, 93, 112, .10);
+}
+
+.decision-action,
+.decision-stop,
+.decision-recommendation {
+  width: min(100%, 340px);
+  min-height: 5.25rem;
+  display: grid;
+  place-items: center;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+}
+
+.decision-action {
+  border-color: var(--warning-dark);
+  background: #fff8f1;
+}
+
+.decision-stop {
+  background: #fff7fb;
+}
+
+.decision-recommendation {
+  background: #f3fbf9;
+}
+
+.decision-next {
+  width: min(100%, 660px);
+  margin-top: 1.5rem;
+  padding: 1rem 1.4rem;
+  background: var(--white);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  box-shadow: 0 7px 18px rgba(29, 78, 137, .10);
+}
+
+.decision-arrow,
+.decision-branch-arrow,
+.decision-path-marker,
+.decision-v-stem,
+.decision-choice-row::before,
+.decision-choice-row::after {
+  background: var(--technical-dark);
+}
+
+.decision-arrow::after,
+.decision-branch-arrow::after,
+.decision-path-marker::after {
+  border-top-color: var(--technical-dark);
+}
+
+.decision-arrow {
+  width: 2px;
+  height: 2.75rem;
+}
+
+.decision-v-stem,
+.decision-branch-arrow,
+.decision-path-marker {
+  width: 2px;
+}
+
+.decision-label {
+  position: relative;
+  z-index: 1;
+  margin: .15rem 0 .5rem;
+  padding: .3rem .8rem;
+  background: var(--white);
+  color: var(--technical-dark);
+  border: 2px solid var(--technical-soft);
+  font-size: .875rem;
+  box-shadow: 0 2px 5px rgba(31, 41, 51, .05);
+}
+
+.decision-choice-row.continuing-path {
+  width: min(100%, 860px);
+  padding-top: 1.75rem;
+}
+
+.decision-choice-row.continuing-path::before {
+  left: 25%;
+  right: 25%;
+  height: 2px;
+}
+
+.decision-choice-row.continuing-path::after {
+  left: 50%;
+  width: 2px;
+  height: 1.75rem;
+  top: -1.75rem;
+}
+
+.decision-side-branch {
+  padding-right: 1.5rem;
+}
+
+.decision-choice-continue {
+  align-self: stretch;
+  padding-left: 1.5rem;
+}
+
+.decision-choice-continue .decision-path-marker {
+  flex: 1 1 auto;
+  min-height: 4rem;
+}
+
+.decision-choice-row.final-path {
+  width: min(100%, 860px);
+  gap: 2rem;
+  padding-top: 1.75rem;
+}
+
+.decision-choice-row.final-path::before {
+  left: calc(25% - .5rem);
+  right: calc(25% - .5rem);
+  height: 2px;
+}
+
+.decision-choice-row.final-path::after {
+  width: 2px;
+  height: 1.75rem;
+  top: -1.75rem;
+}
+
+.decision-choice-row.final-path + .decision-arrow {
+  display: none;
+}
+
+.decision-choice-row.final-path .decision-node {
+  max-width: 360px;
+}
+
+.utility-button:focus-visible,
+.workflow-step summary:focus-visible,
+.start-card:focus-visible,
+.workflow-card:focus-visible,
+.download-button:focus-visible,
+.button-link:focus-visible,
+.skip-link:focus-visible {
+  outline-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .decision-flow {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+
+  .decision-choice-row.continuing-path,
+  .decision-choice-row.final-path {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--technical);
+    border-radius: 14px;
+  }
+
+  .decision-choice-row.continuing-path::before,
+  .decision-choice-row.continuing-path::after,
+  .decision-choice-row.final-path::before,
+  .decision-choice-row.final-path::after,
+  .decision-side-branch::before {
+    display: none;
+  }
+
+  .decision-side-branch,
+  .decision-choice-continue,
+  .decision-choice {
+    grid-column: 1;
+    width: 100%;
+    padding: 0;
+  }
+
+  .decision-side-branch,
+  .decision-choice {
+    padding-bottom: .25rem;
+  }
+
+  .decision-side-branch + .decision-choice-continue,
+  .decision-choice + .decision-choice {
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+  }
+
+  .decision-v-stem {
+    display: none;
+  }
+
+  .decision-branch-arrow {
+    height: 1.4rem;
+  }
+
+  .decision-choice-continue .decision-path-marker {
+    min-height: 2.5rem;
+  }
+
+  .decision-node,
+  .decision-action,
+  .decision-stop,
+  .decision-recommendation {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .decision-next {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .step-content {
+    padding: .65rem;
+  }
+
+  .decision-flow {
+    margin: 1rem auto;
+    padding: .75rem;
+    border-radius: 14px;
+  }
+
+  .decision-node,
+  .decision-question,
+  .decision-action,
+  .decision-stop,
+  .decision-recommendation,
+  .decision-next {
+    padding: .85rem;
+  }
+
+  .decision-choice-row.continuing-path,
+  .decision-choice-row.final-path {
+    padding: .8rem;
+  }
+}
+
 
