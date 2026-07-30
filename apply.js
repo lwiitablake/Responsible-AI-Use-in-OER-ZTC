@@ -7,6 +7,10 @@
   const status = document.getElementById("record-status");
   const summary = document.getElementById("record-errors");
   const errorList = document.getElementById("record-error-list");
+  const saveState = document.getElementById("record-save-state");
+  const completion = document.getElementById("record-complete");
+  const completionMessage = document.getElementById("record-complete-message");
+  let hasUnexportedChanges = false;
 
   const sample = {
     task: "Clarify a weekly OER module overview",
@@ -22,6 +26,26 @@
 
   function setStatus(message) {
     status.textContent = message;
+  }
+
+  function markChanged() {
+    hasUnexportedChanges = true;
+    completion.hidden = true;
+    saveState.className = "record-save-state unsaved";
+    saveState.textContent = "Not saved. Copy or download this record before leaving the page.";
+  }
+
+  function markExported(method) {
+    hasUnexportedChanges = false;
+    saveState.className = "record-save-state exported";
+    saveState.textContent = "A copy was " + method + ". New edits will need another copy or download.";
+    completionMessage.textContent = "A copy was " + method + ". Keep that copy in an approved location and complete the actions below.";
+    completion.hidden = false;
+    completion.focus({ preventScroll: true });
+    completion.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
   }
 
   function collect() {
@@ -114,21 +138,34 @@
   }
 
   document.getElementById("load-sample").addEventListener("click", function () {
+    if (
+      hasUnexportedChanges &&
+      !window.confirm("Replace your current responses with the fictional sample? Your unexported changes will be lost.")
+    ) {
+      setStatus("Sample load canceled.");
+      return;
+    }
+
     Object.keys(sample).forEach(function (name) {
       const value = sample[name];
       const field = form.elements[name];
       if (!field) return;
       field.value = value;
     });
+    markChanged();
     setStatus("Fictional sample loaded. Review and revise each section.");
     document.getElementById("record-task").focus();
   });
+
+  form.addEventListener("input", markChanged);
+  form.addEventListener("change", markChanged);
 
   document.getElementById("copy-record").addEventListener("click", async function () {
     if (!validate()) return;
     try {
       await navigator.clipboard.writeText(recordText());
       setStatus("Decision record copied to the clipboard.");
+      markExported("copied to the clipboard");
     } catch (error) {
       setStatus("Copy was unavailable. Use Download text or Print instead.");
     }
@@ -145,20 +182,52 @@
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
-    setStatus("Decision record downloaded as a text file.");
+    setStatus("Decision record download started.");
+    markExported("downloaded as a text file");
   });
 
   document.getElementById("print-record").addEventListener("click", function () {
     if (!validate()) return;
-    setStatus("Opening the print dialog.");
+    setStatus("Opening the print dialog. If you cancel, your responses remain temporary; copy or download them before leaving.");
     window.print();
   });
 
   document.getElementById("clear-record").addEventListener("click", function () {
-    if (!window.confirm("Clear every response in this decision record?")) return;
+    const clearMessage = hasUnexportedChanges
+      ? "Clear all responses? Your unexported work will be permanently lost."
+      : "Clear all responses and start a new record? Any exported copy will not be affected.";
+    if (!window.confirm(clearMessage)) return;
     form.reset();
     summary.hidden = true;
+    hasUnexportedChanges = false;
+    completion.hidden = true;
+    saveState.className = "record-save-state";
+    saveState.textContent = "Blank record. Nothing is saved by this website.";
     setStatus("Decision record cleared.");
     document.getElementById("record-task").focus();
+  });
+
+  window.addEventListener("beforeunload", function (event) {
+    if (!hasUnexportedChanges) return;
+    event.preventDefault();
+    event.returnValue = "";
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!hasUnexportedChanges) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.getAttribute("href").startsWith("#")) return;
+
+    const leave = window.confirm(
+      "Your decision record has not been saved. If you leave now, your responses will be lost. Choose Cancel to stay and download or copy the record."
+    );
+
+    if (!leave) {
+      event.preventDefault();
+      setStatus("Navigation canceled. Download or copy the record before leaving.");
+      return;
+    }
+
+    hasUnexportedChanges = false;
   });
 }());

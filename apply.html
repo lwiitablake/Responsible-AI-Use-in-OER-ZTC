@@ -29,15 +29,17 @@
       <p class="eyebrow">APPLY</p>
       <h1>Complete a responsible AI decision record</h1>
       <p class="hero-text">Document the instructional problem, decision, evidence, safeguards, and next action.</p>
-      <p>About 15–20 minutes. Your responses stay on this page unless you choose to copy, download, or print them.</p>
+      <p>About 15–20 minutes. Nothing you enter is submitted to or saved by this website.</p>
     </div>
   </section>
 
   <section class="page-section">
     <div class="privacy-notice">
-      <h2>Use de-identified information only</h2>
-      <p>Do not enter names, grades, accommodation information, identifiable learner work, confidential institutional information, or other restricted data.</p>
+      <h2>Your work is temporary</h2>
+      <p><strong>This website does not submit, transmit, or save your responses.</strong> If you leave or reload before copying or downloading the record, your work will be lost. Do not enter names, grades, accommodation information, identifiable learner work, confidential institutional information, or other restricted data.</p>
     </div>
+
+    <p id="record-save-state" class="record-save-state" aria-live="polite">Blank record. Nothing is saved by this website.</p>
 
     <div class="sample-callout">
       <div>
@@ -81,7 +83,7 @@
 
         <fieldset class="radio-fieldset" data-required-group="decision">
           <legend>Current decision <span aria-hidden="true">*</span></legend>
-          <label><input type="radio" name="decision" value="Stop" /> <span>Stop</span></label>
+          <label><input id="record-decision-stop" type="radio" name="decision" value="Stop" /> <span>Stop</span></label>
           <label><input type="radio" name="decision" value="Pause and verify" /> <span>Pause and verify</span></label>
           <label><input type="radio" name="decision" value="Redesign" /> <span>Redesign</span></label>
           <label><input type="radio" name="decision" value="Proceed with safeguards" /> <span>Proceed with safeguards</span></label>
@@ -179,13 +181,31 @@
       </section>
 
       <div class="record-actions no-print">
-        <button type="button" class="utility-button" id="copy-record">Copy record</button>
         <button type="button" class="utility-button" id="download-record">Download text</button>
+        <button type="button" class="utility-button secondary-button" id="copy-record">Copy record</button>
         <button type="button" class="utility-button secondary-button" id="print-record">Print or save PDF</button>
         <button type="button" class="text-button destructive-text-button" id="clear-record">Clear form</button>
       </div>
       <p id="record-status" class="status-message" aria-live="polite" aria-atomic="true"></p>
     </form>
+
+    <section id="record-complete" class="completion-panel" hidden aria-labelledby="record-complete-title" tabindex="-1">
+      <p class="record-step">Handoff</p>
+      <h2 id="record-complete-title">Use your decision record</h2>
+      <p id="record-complete-message"></p>
+      <ol>
+        <li>Resolve every criterion still marked <strong>Needs review</strong>.</li>
+        <li>Store the exported record in your approved course or project location.</li>
+        <li>Share it with the named reviewer, owner, or responsible institutional office when required.</li>
+        <li>Complete the recorded next action before learners encounter the material or activity.</li>
+      </ol>
+      <div class="lab-controls no-print">
+        <a class="button-link" href="decision-tree.html">Make another guided decision</a>
+        <a class="button-link secondary-link" href="cards.html#decision-cards">Review Decision Cards</a>
+        <a class="button-link secondary-link" href="workflow.html">Return to the workflow</a>
+      </div>
+      <p><strong>Privacy reminder:</strong> this website did not receive or retain your record.</p>
+    </section>
 
     <noscript>
       <div class="info-card warning">

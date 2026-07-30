@@ -1687,6 +1687,41 @@ select:focus {
   font-weight: 700;
 }
 
+.record-save-state {
+  margin: 0 0 1.25rem;
+  padding: .85rem 1rem;
+  background: var(--background);
+  color: var(--technical-dark);
+  border: 2px solid var(--border);
+  border-left: 7px solid var(--technical);
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.record-save-state.unsaved {
+  background: #fff8f1;
+  color: var(--warning-dark);
+  border-color: var(--warning-soft);
+  border-left-color: var(--warning-dark);
+}
+
+.record-save-state.exported {
+  background: #f3fbf9;
+  color: var(--support-dark);
+  border-color: var(--support-soft);
+  border-left-color: var(--support-dark);
+}
+
+.completion-panel {
+  margin-top: 2rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  background: #f3fbf9;
+  border: 2px solid var(--support-soft);
+  border-left: 8px solid var(--support-dark);
+  border-radius: 16px;
+  scroll-margin-top: 6rem;
+}
+
 .destructive-text-button {
   color: #8a1c1c;
 }
