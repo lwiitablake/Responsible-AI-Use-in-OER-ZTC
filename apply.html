@@ -3,26 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apply | Responsible AI Use in OER/ZTC</title>
+  <title>Decision Record | Responsible AI Use in OER/ZTC</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-
-  
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
 <header class="site-header">
   <div class="site-header-inner">
     <p class="site-name">Responsible AI Use in OER/ZTC</p>
-    
     <nav aria-label="Main navigation">
-  <a href="index.html">Start Here</a>
-  <a href="learn.html">Learn</a>
-  <a href="decide.html">Decide</a>
-  <a href="apply.html" aria-current="page">Apply</a>
-  <a href="cards.html">Cards</a>
-  <a href="downloads.html">Downloads</a>
-</nav>
+      <a href="index.html">Start Here</a>
+      <a href="learn.html">Learn</a>
+      <a href="decide.html">Decide</a>
+      <a href="apply.html" aria-current="page">Apply</a>
+      <a href="cards.html">Cards</a>
+      <a href="downloads.html">Resources</a>
+    </nav>
   </div>
 </header>
 
@@ -30,39 +27,183 @@
   <section class="hero">
     <div class="hero-inner">
       <p class="eyebrow">APPLY</p>
-      <h1>Put the guidance into practice</h1>
-      <p class="hero-text">Use this section when you are ready to revise, review, or build something.</p>
-      <p>Checklists, examples, and templates will help you apply the workflow without starting from scratch.</p>
+      <h1>Complete a responsible AI decision record</h1>
+      <p class="hero-text">Document the instructional problem, decision, evidence, safeguards, and next action.</p>
+      <p>About 15–20 minutes. Your responses stay on this page unless you choose to copy, download, or print them.</p>
     </div>
   </section>
 
   <section class="page-section">
-    <h2>Coming next</h2>
-
-    <div class="start-grid">
-      <article class="start-card primary">
-        <h3>Checklists</h3>
-        <p>Use checklists to verify quality before sharing materials with learners.</p>
-      </article>
-
-      <article class="start-card support">
-        <h3>Examples</h3>
-        <p>See before-and-after examples that show what changed and why it helps learners.</p>
-      </article>
-
-      <article class="start-card warning">
-        <h3>Templates</h3>
-        <p>Use reusable starting points for LMS pages, assignments, rubrics, and prompts.</p>
-      </article>
+    <div class="privacy-notice">
+      <h2>Use de-identified information only</h2>
+      <p>Do not enter names, grades, accommodation information, identifiable learner work, confidential institutional information, or other restricted data.</p>
     </div>
+
+    <div class="sample-callout">
+      <div>
+        <h2>Need a practice example?</h2>
+        <p>Load a fictional course-material scenario, then revise it or replace it with your own de-identified context.</p>
+      </div>
+      <button type="button" class="utility-button secondary-button" id="load-sample">Load sample</button>
+    </div>
+
+    <div id="record-errors" class="error-summary" role="alert" tabindex="-1" hidden>
+      <h2>Complete the required sections</h2>
+      <ul id="record-error-list"></ul>
+    </div>
+
+    <form id="decision-record-form" class="decision-record-form" novalidate>
+      <section class="record-section" aria-labelledby="record-context-title">
+        <p class="record-step">1 of 4</p>
+        <h2 id="record-context-title">Instructional context</h2>
+
+        <div class="form-field">
+          <label for="record-task">Project or task <span aria-hidden="true">*</span></label>
+          <p id="record-task-help" class="field-help">Use a short de-identified title.</p>
+          <input id="record-task" name="task" type="text" required aria-describedby="record-task-help" />
+        </div>
+
+        <div class="form-field">
+          <label for="record-problem">Instructional problem <span aria-hidden="true">*</span></label>
+          <p id="record-problem-help" class="field-help">State the problem without assuming AI is the solution.</p>
+          <textarea id="record-problem" name="problem" rows="4" required aria-describedby="record-problem-help"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="record-goal">Learning goal or intended learner benefit <span aria-hidden="true">*</span></label>
+          <textarea id="record-goal" name="goal" rows="4" required></textarea>
+        </div>
+      </section>
+
+      <section class="record-section" aria-labelledby="record-decision-title">
+        <p class="record-step">2 of 4</p>
+        <h2 id="record-decision-title">Decision and rationale</h2>
+
+        <fieldset class="radio-fieldset" data-required-group="decision">
+          <legend>Current decision <span aria-hidden="true">*</span></legend>
+          <label><input type="radio" name="decision" value="Stop" /> <span>Stop</span></label>
+          <label><input type="radio" name="decision" value="Pause and verify" /> <span>Pause and verify</span></label>
+          <label><input type="radio" name="decision" value="Redesign" /> <span>Redesign</span></label>
+          <label><input type="radio" name="decision" value="Proceed with safeguards" /> <span>Proceed with safeguards</span></label>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="record-rationale">Why is this decision defensible? <span aria-hidden="true">*</span></label>
+          <p id="record-rationale-help" class="field-help">Address privacy, policy, the learning goal, and the role of human judgment.</p>
+          <textarea id="record-rationale" name="rationale" rows="5" required aria-describedby="record-rationale-help"></textarea>
+        </div>
+      </section>
+
+      <section class="record-section" aria-labelledby="record-review-title">
+        <p class="record-step">3 of 4</p>
+        <h2 id="record-review-title">Six-part human review</h2>
+        <p>Choose the current status for each criterion. “Needs review” should become a next action before release.</p>
+
+        <div class="criteria-grid">
+          <label>Accuracy
+            <select name="accuracy">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+          <label>Accessibility
+            <select name="accessibility">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+          <label>Privacy
+            <select name="privacy">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+          <label>Alignment
+            <select name="alignment">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+          <label>Licensing and attribution
+            <select name="licensing">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+          <label>Learner impact
+            <select name="learnerImpact">
+              <option>Needs review</option>
+              <option>Meets expectations</option>
+              <option>Not applicable</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label for="record-evidence">Evidence and required safeguards</label>
+          <p id="record-evidence-help" class="field-help">Record sources checked, reviewers, accessibility checks, alternatives, or policy confirmation.</p>
+          <textarea id="record-evidence" name="evidence" rows="5" aria-describedby="record-evidence-help"></textarea>
+        </div>
+      </section>
+
+      <section class="record-section" aria-labelledby="record-action-title">
+        <p class="record-step">4 of 4</p>
+        <h2 id="record-action-title">Disposition and next action</h2>
+
+        <div class="form-field">
+          <label for="record-disposition">Final disposition <span aria-hidden="true">*</span></label>
+          <select id="record-disposition" name="disposition" required>
+            <option value="">Choose one</option>
+            <option>Use after review</option>
+            <option>Revise before use</option>
+            <option>Regenerate a bounded draft</option>
+            <option>Complete without AI</option>
+            <option>Do not proceed</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="record-action">Next action and owner <span aria-hidden="true">*</span></label>
+          <textarea id="record-action" name="nextAction" rows="4" required></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="record-documentation">How will AI use or non-use be documented?</label>
+          <textarea id="record-documentation" name="documentation" rows="3"></textarea>
+        </div>
+      </section>
+
+      <div class="record-actions no-print">
+        <button type="button" class="utility-button" id="copy-record">Copy record</button>
+        <button type="button" class="utility-button" id="download-record">Download text</button>
+        <button type="button" class="utility-button secondary-button" id="print-record">Print or save PDF</button>
+        <button type="button" class="text-button destructive-text-button" id="clear-record">Clear form</button>
+      </div>
+      <p id="record-status" class="status-message" aria-live="polite" aria-atomic="true"></p>
+    </form>
+
+    <noscript>
+      <div class="info-card warning">
+        <h2>JavaScript is unavailable</h2>
+        <p>You can still complete and print this form. Copy and text-download controls require JavaScript.</p>
+      </div>
+    </noscript>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="footer-divider"></div>
   <div class="footer-inner">
-    <p><strong>Under Development.</strong> Created and maintained by <strong>Leah Wiitablake, Ph.D.</strong></p>
+    <p><strong>Under Development.</strong> This resource is actively being developed and updated.</p>
+    <p>Created and maintained by <strong>Leah Wiitablake, Ph.D.</strong></p>
   </div>
 </footer>
+
+<script src="apply.js"></script>
 </body>
 </html>

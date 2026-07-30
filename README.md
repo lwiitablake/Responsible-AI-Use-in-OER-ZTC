@@ -9,10 +9,10 @@ Responsible AI Use in OER/ZTC is a static, accessible learning resource for maki
 - `workflow.html` — general responsible-AI workflow
 - `oer-ztc-workflow.html` — detailed OER/ZTC course-material workflow
 - `decide.html` — entry point for decision support
-- `decision-tree.html` — interactive decision tree
+- `decision-tree.html` and `decision-tree.js` — one-question-at-a-time Decision Lab with rationale and direct card links
 - `cards.html` — information and decision cards
-- `apply.html` — application resources currently in development
-- `downloads.html` — downloadable resources currently in development
+- `apply.html` and `apply.js` — decision record with sample, validation, copy, text download, and print support
+- `downloads.html` — hub for currently available printable resources
 
 ## Preview locally
 
@@ -24,7 +24,7 @@ Place these files at the repository root, then configure GitHub Pages to publish
 
 ## Project status
 
-This resource is under active development. The Apply and Downloads sections intentionally identify forthcoming materials without linking to files that do not yet exist.
+This resource is under active development. The Decision Lab and decision record run entirely in the browser and do not transmit or automatically store learner-entered content. Remaining limitations include unresolved licensing, institutional review of policy language, and formal assistive-technology testing.
 
 ## Licensing
 

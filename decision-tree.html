@@ -3,391 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive Decision Tree | Responsible AI Use in OER/ZTC</title>
+  <title>Decision Lab | Responsible AI Use in OER/ZTC</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <p class="site-name">Responsible AI Use in OER/ZTC</p>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Start Here</a>
+      <a href="learn.html">Learn</a>
+      <a href="decide.html" aria-current="page">Decide</a>
+      <a href="apply.html">Apply</a>
+      <a href="cards.html">Cards</a>
+      <a href="downloads.html">Resources</a>
+    </nav>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="site-header-inner">
-      <p class="site-name">Responsible AI Use in OER/ZTC</p>
-      <nav aria-label="Main navigation">
-        <a href="index.html">Start Here</a>
-        <a href="learn.html">Learn</a>
-        <a href="decide.html" aria-current="page">Decide</a>
-        <a href="apply.html">Apply</a>
-        <a href="cards.html">Cards</a>
-        <a href="downloads.html">Downloads</a>
-      </nav>
+<main id="main-content">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">GUIDED DECISION LAB</p>
+      <h1>Make a responsible AI decision</h1>
+      <p class="hero-text">Answer one question at a time and receive a specific Stop, Pause, Redesign, or Proceed recommendation.</p>
+      <p>About 5–10 minutes. No AI experience is required. This tool offers instructional guidance, not institutional approval.</p>
     </div>
-  </header>
+  </section>
 
-  <main id="main-content">
-
-    <section class="hero">
-      <div class="hero-inner">
-        <p class="eyebrow">INTERACTIVE DECISION TREE</p>
-        <h1>Find the right next step</h1>
-        <p class="hero-text">Use this page when you are not sure where to begin.</p>
-        <p>Open the branch closest to your task. Each branch asks a few questions and points you toward a next step.</p>
-      </div>
-    </section>
-
-    <section class="page-section info-card">
-      <h2>Before you start</h2>
-      <p><strong>What should you do?</strong> Start with the task, not the tool.</p>
-      <p><strong>Why is this better for learners?</strong> Starting with the task keeps AI use focused on learning, access, privacy, and support.</p>
-    </section>
-
-    <section class="page-section">
-      <h2>Choose your starting point</h2>
-      <p>Open the branch closest to what you are trying to do. Keep the rest closed unless you need them.</p>
-
-      <div class="accordion-controls" aria-label="Decision tree display controls">
-        <button type="button" class="utility-button" id="expand-all">Expand all branches</button>
-        <button type="button" class="utility-button secondary-button" id="collapse-all">Collapse all branches</button>
-      </div>
-
-      <div class="workflow-accordion">
-
-        <!-- BRANCH 1 -->
-        <details class="workflow-step primary">
-          <summary>
-            <span class="step-title">I want to use AI for a course task</span>
-            <span class="step-question">Should AI be involved at all?</span>
-          </summary>
-          <div class="step-content">
-            <div class="decision-flow" role="group" aria-label="Decision tree for deciding whether AI should be used for a course task">
-
-              <div class="decision-node decision-start">Start: I want to use AI</div>
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-question">Does this include private learner information?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-stop">Stop: Do not use a public AI tool.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If no, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does this affect grades, eligibility, accommodations, discipline, or access?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Pause: Check policy. Keep human judgment central.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If no, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Would AI replace the skill learners need to practice?</div>
-
-              <div class="decision-choice-row final-path">
-                <div class="decision-choice" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-stop">Do not use AI this way. Redesign the task.</div>
-                </div>
-                <div class="decision-choice" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-recommendation">AI may be appropriate. Use it for brainstorming, drafting, organizing, or revision.</div>
-                </div>
-              </div>
-
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-next">Next: Use the Decision Card &#8220;Should AI be used here?&#8221;</div>
-
-            </div>
-            <div class="try-box">
-              <h3>Next step</h3>
-              <p><a href="cards.html">Open the Cards page</a> and use &#8220;Should AI be used here?&#8221;</p>
-            </div>
-          </div>
-        </details>
-
-        <!-- BRANCH 2 -->
-        <details class="workflow-step support">
-          <summary>
-            <span class="step-title">I want to upload something</span>
-            <span class="step-question">Is it safe to share with an AI tool?</span>
-          </summary>
-          <div class="step-content">
-            <div class="decision-flow" role="group" aria-label="Decision tree for deciding whether content is safe to upload">
-
-              <div class="decision-node decision-start">Start: I want to upload something</div>
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-question">Does it include learner names, grades, IDs, messages, accommodations, or submissions?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-stop">Stop: Do not upload it to a public AI tool.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If no, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does it include private institutional information?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-stop">Stop: Use an approved institutional process.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If no, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does it include copyrighted or licensed material?</div>
-
-              <div class="decision-choice-row final-path">
-                <div class="decision-choice" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Check the license or use a safer excerpt.</div>
-                </div>
-                <div class="decision-choice" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-recommendation">You may continue with human review.</div>
-                </div>
-              </div>
-
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-next">Next: Use the Decision Card &#8220;Can I upload this?&#8221;</div>
-
-            </div>
-            <div class="try-box">
-              <h3>Next step</h3>
-              <p><a href="cards.html">Open the Cards page</a> and use &#8220;Can I upload this?&#8221;</p>
-            </div>
-          </div>
-        </details>
-
-        <!-- BRANCH 3 -->
-        <details class="workflow-step warning">
-          <summary>
-            <span class="step-title">I want to improve course materials</span>
-            <span class="step-question">Will this better support learners?</span>
-          </summary>
-          <div class="step-content">
-            <div class="decision-flow" role="group" aria-label="Decision tree for reviewing whether course materials are ready for learners">
-
-              <div class="decision-node decision-start">Start: I want to improve course materials</div>
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-question">Can learners tell what to do first?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Revise the structure and directions.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If yes, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Are links, files, images, tables, and media accessible?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Fix access barriers before sharing.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If yes, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does this support the learning goal?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Revise or remove it.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If yes, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does it reduce confusion or create more of it?</div>
-
-              <div class="decision-choice-row final-path">
-                <div class="decision-choice" aria-label="Creates confusion">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Creates confusion</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Revise for clarity.</div>
-                </div>
-                <div class="decision-choice" aria-label="Reduces confusion">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Reduces confusion</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-recommendation">Ready for final human review.</div>
-                </div>
-              </div>
-
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-next">Next: Use the Decision Card &#8220;Is this ready for learners?&#8221;</div>
-
-            </div>
-            <div class="try-box">
-              <h3>Next step</h3>
-              <p><a href="cards.html">Open the Cards page</a> and use &#8220;Is this ready for learners?&#8221;</p>
-            </div>
-          </div>
-        </details>
-
-        <!-- BRANCH 4 -->
-        <details class="workflow-step secondary">
-          <summary>
-            <span class="step-title">I want learners to use AI</span>
-            <span class="step-question">Does AI support or replace the learning?</span>
-          </summary>
-          <div class="step-content">
-            <div class="decision-flow" role="group" aria-label="Decision tree for deciding whether learners should use AI">
-
-              <div class="decision-node decision-start">Start: I want learners to use AI</div>
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-question">What skill are learners supposed to practice?</div>
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-question">Would AI complete that skill for them?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Restrict AI or redesign the task.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If no, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Does AI support brainstorming, revision, practice, or reflection?</div>
-
-              <div class="decision-choice-row continuing-path">
-                <div class="decision-side-branch" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Do not include AI unless it supports the learning goal.</div>
-                </div>
-                <div class="decision-choice-continue" aria-label="If yes, continue">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-path-marker" aria-hidden="true"></div>
-                  <span class="visually-hidden">Continue to the next question.</span>
-                </div>
-              </div>
-
-              <div class="decision-node decision-question">Are expectations clear?</div>
-
-              <div class="decision-choice-row final-path">
-                <div class="decision-choice" aria-label="If no">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">No</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-action">Explain what is allowed, what must be disclosed, and what learners must do themselves.</div>
-                </div>
-                <div class="decision-choice" aria-label="If yes">
-                  <div class="decision-v-stem" aria-hidden="true"></div>
-                  <p class="decision-label">Yes</p>
-                  <div class="decision-branch-arrow" aria-hidden="true"></div>
-                  <div class="decision-node decision-recommendation">AI use may be appropriate.</div>
-                </div>
-              </div>
-
-              <div class="decision-arrow" aria-hidden="true"></div>
-              <div class="decision-node decision-next">Next: Use the Decision Card &#8220;Should learners use AI for this?&#8221;</div>
-
-            </div>
-            <div class="try-box">
-              <h3>Next step</h3>
-              <p><a href="cards.html">Open the Cards page</a> and use &#8220;Should learners use AI for this?&#8221;</p>
-            </div>
-          </div>
-        </details>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-divider"></div>
-    <div class="footer-inner">
-      <p><strong>Under Development.</strong> This resource is actively being developed and updated.</p>
-      <p>Created and maintained by <strong>Leah Wiitablake, Ph.D.</strong></p>
-      <p class="footer-small">&#169; 2026 Leah Wiitablake. All rights reserved while this project is under development.</p>
+  <section class="page-section">
+    <div class="privacy-notice">
+      <h2>Protect private information</h2>
+      <p>Do not enter names, grades, accommodation information, identifiable learner work, confidential institutional information, or other restricted data.</p>
     </div>
-  </footer>
 
-  <script>
-    const expandButton  = document.getElementById("expand-all");
-    const collapseButton = document.getElementById("collapse-all");
-    const branches      = document.querySelectorAll(".workflow-step");
-    expandButton.addEventListener("click", function () {
-      branches.forEach(function (branch) { branch.open = true; });
-    });
-    collapseButton.addEventListener("click", function () {
-      branches.forEach(function (branch) { branch.open = false; });
-    });
-  </script>
+    <div class="decision-lab" data-decision-lab>
+      <section id="decision-start" class="lab-panel" aria-labelledby="decision-start-title">
+        <p class="lab-step">Start</p>
+        <h2 id="decision-start-title" tabindex="-1">What are you deciding?</h2>
+        <p>Choose the pathway closest to your current task.</p>
+        <div class="pathway-grid">
+          <button type="button" class="pathway-button" data-route="instructor">
+            <strong>AI assists me or my team</strong>
+            <span>Draft, organize, review, or adapt course materials.</span>
+          </button>
+          <button type="button" class="pathway-button" data-route="learners">
+            <strong>Learners will use AI</strong>
+            <span>Decide whether and how AI belongs in an activity or assessment.</span>
+          </button>
+        </div>
+      </section>
 
+      <section id="decision-question-panel" class="lab-panel" hidden aria-labelledby="decision-question-title">
+        <p id="decision-progress" class="lab-step"></p>
+        <h2 id="decision-question-title" tabindex="-1">Decision question</h2>
+        <form id="decision-question-form" novalidate>
+          <fieldset class="choice-fieldset" aria-describedby="decision-help decision-error">
+            <legend id="decision-prompt"></legend>
+            <p id="decision-help" class="field-help"></p>
+            <div id="decision-options" class="choice-list"></div>
+            <p id="decision-error" class="field-error" hidden></p>
+          </fieldset>
+          <div class="lab-controls">
+            <button type="button" class="utility-button secondary-button" id="decision-back">Back</button>
+            <button type="submit" class="utility-button" id="decision-continue">Continue</button>
+            <button type="button" class="text-button" id="decision-restart">Start over</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="decision-result" class="lab-panel" hidden aria-labelledby="decision-result-title">
+        <p class="lab-step">Recommendation</p>
+        <div id="decision-result-banner" class="recommendation-banner">
+          <h2 id="decision-result-title" tabindex="-1"></h2>
+          <p id="decision-result-summary"></p>
+        </div>
+        <div class="result-detail">
+          <h3>Why you reached this result</h3>
+          <p id="decision-result-rationale"></p>
+          <h3>Required next action</h3>
+          <p id="decision-result-action"></p>
+        </div>
+        <div class="lab-controls">
+          <a id="decision-card-link" class="button-link" href="cards.html#should-ai-be-used">Open the supporting card</a>
+          <a class="button-link secondary-link" href="apply.html">Record this decision</a>
+          <button type="button" class="text-button" id="decision-result-back">Back</button>
+          <button type="button" class="text-button" id="decision-result-restart">Start over</button>
+        </div>
+      </section>
+
+      <p id="decision-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <details class="manual-paths">
+      <summary>View all decision paths</summary>
+      <div class="manual-paths-content">
+        <h2>AI assists the instructor or team</h2>
+        <ol>
+          <li>Stop if input contains learner data or restricted information.</li>
+          <li>Pause if the tool or use is not clearly permitted by institutional policy.</li>
+          <li>Pause if source-material licensing or permission is unresolved.</li>
+          <li>Pause if a qualified person cannot verify accuracy, accessibility, alignment, and attribution.</li>
+          <li>Redesign if the use does not support the learning goal or improve learner access or clarity.</li>
+          <li>Proceed with safeguards only when every check is satisfied.</li>
+        </ol>
+
+        <h2>Learners use AI</h2>
+        <ol>
+          <li>Redesign or restrict AI if it performs the core skill being taught or assessed.</li>
+          <li>Provide an equivalent alternative if participation requires payment, protected-data disclosure, or an inaccessible tool.</li>
+          <li>Pause until allowed uses, prohibited uses, disclosure, and learner responsibilities are explicit.</li>
+          <li>Redesign if learning is evaluated only through the AI-produced output.</li>
+          <li>Allow with conditions only when every check is satisfied.</li>
+        </ol>
+      </div>
+    </details>
+    <noscript>
+      <div class="info-card warning">
+        <h2>JavaScript is unavailable</h2>
+        <p>Use the complete paths above to make a manual decision, then open the <a href="apply.html">decision record</a>.</p>
+      </div>
+    </noscript>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-divider"></div>
+  <div class="footer-inner">
+    <p><strong>Under Development.</strong> This resource is actively being developed and updated.</p>
+    <p>Created and maintained by <strong>Leah Wiitablake, Ph.D.</strong></p>
+  </div>
+</footer>
+
+<script src="decision-tree.js"></script>
 </body>
 </html>

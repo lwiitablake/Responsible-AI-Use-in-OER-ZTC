@@ -24,7 +24,7 @@
   <a href="decide.html">Decide</a>
   <a href="apply.html">Apply</a>
   <a href="cards.html" aria-current="page">Cards</a>
-  <a href="downloads.html">Downloads</a>
+  <a href="downloads.html">Resources</a>
 </nav>
   </div>
 </header>
@@ -101,7 +101,7 @@
 
     <div class="decision-grid">
 
-      <article class="decision-card primary">
+      <article id="should-ai-be-used" class="decision-card primary">
         <p class="card-type">Decision Card</p>
         <h3>Should AI be used here?</h3>
 
@@ -125,9 +125,10 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> It keeps human judgment, privacy, and meaningful learning at the center.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
-      <article class="decision-card secondary">
+      <article id="can-i-upload-this" class="decision-card secondary">
         <p class="card-type">Decision Card</p>
         <h3>Can I upload this?</h3>
 
@@ -147,9 +148,10 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> It protects trust and reduces the risk of exposing information learners did not consent to share.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
-      <article class="decision-card support">
+      <article id="ready-for-learners" class="decision-card support">
         <p class="card-type">Decision Card</p>
         <h3>Is this ready for learners?</h3>
 
@@ -168,9 +170,10 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> Learners should not have to solve unclear directions, broken access, or hidden expectations on their own.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
-      <article class="decision-card warning">
+      <article id="trust-this-output" class="decision-card warning">
         <p class="card-type">Decision Card</p>
         <h3>Can I trust this output?</h3>
 
@@ -191,9 +194,10 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> Confident errors can mislead learners and damage trust.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
-      <article class="decision-card technical">
+      <article id="document-ai-use" class="decision-card technical">
         <p class="card-type">Decision Card</p>
         <h3>Does this need documentation?</h3>
 
@@ -213,9 +217,10 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> Documentation supports transparency, accountability, and future improvement.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
-      <article class="decision-card practice">
+      <article id="should-learners-use-ai" class="decision-card practice">
         <p class="card-type">Decision Card</p>
         <h3>Should learners use AI for this?</h3>
 
@@ -238,8 +243,45 @@
         </div>
 
         <p class="result"><strong>Why is this better for learners?</strong> Clear boundaries reduce confusion and help learners use AI without losing the purpose of the work.</p>
+        <p><a class="button-link" href="apply.html">Record this decision</a></p>
       </article>
 
+    </div>
+  </section>
+
+  <section class="page-section" aria-labelledby="practice-title">
+    <div class="lab-panel practice-panel">
+      <p class="lab-step">Practice with feedback</p>
+      <h2 id="practice-title">What is the safest redesign?</h2>
+      <p>Maya wants to paste named learner reflection drafts into a public AI tool to generate individualized feedback.</p>
+
+      <form id="scenario-practice" novalidate>
+        <fieldset class="choice-fieldset" aria-describedby="scenario-error">
+          <legend>Choose the best next action.</legend>
+          <div class="choice-list">
+            <label class="choice-option">
+              <input type="radio" name="scenario-answer" value="review-after" />
+              <span>Upload the drafts, then carefully review the AI feedback.</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="scenario-answer" value="remove-names" />
+              <span>Remove learner names, then upload the full drafts.</span>
+            </label>
+            <label class="choice-option">
+              <input type="radio" name="scenario-answer" value="synthetic" />
+              <span>Use a synthetic example, or an approved process only when policy explicitly permits that data and use.</span>
+            </label>
+          </div>
+          <p id="scenario-error" class="field-error" hidden></p>
+        </fieldset>
+        <button type="submit" class="utility-button">Check my decision</button>
+      </form>
+
+      <div id="scenario-feedback" class="scenario-feedback" hidden tabindex="-1">
+        <h3 id="scenario-feedback-title"></h3>
+        <p id="scenario-feedback-text"></p>
+      </div>
+      <p id="scenario-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
     </div>
   </section>
 
@@ -255,5 +297,6 @@
   </div>
 </footer>
 
+<script src="practice.js"></script>
 </body>
 </html>
